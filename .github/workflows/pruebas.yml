@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: read
+  packager: write
 
 jobs:
   pruebas:
@@ -27,5 +28,15 @@ jobs:
     # 3. Ejecutar las prueba    
     - name: Ejecutar las prueas con pytest
       run: pytest -v
-    
+
     # 4. Contruir la imagen de docker
+    - name: Construir la imagen
+     run: docker build -t ghcr.io/byronmoreno/myapp:1.0.0
+   
+     # 5. Login a github - se debe tener lista la variable o secret GHCR_PATH
+    - name: Login a GHCR
+     run: echo "${{ secrets.GHCR_PATH }}" | docker login ghcr.io -u ${{ github.actor
+    
+     # 6. Subir la imagen a GHCR
+    - name: Subir la imagen a GHCR
+      run: docker push ghcr.io/byronmoreno/myapp:1.0.0
